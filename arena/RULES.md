@@ -95,7 +95,7 @@ Une panne du fournisseur (erreur HTTP, délai dépassé, quota épuisé) n'est p
 
 ## 10. Conditions figées
 
-Le prompt, la température, le nombre d'essais et le code sont les mêmes pour tous et ne changent pas pendant le tournoi. Chaque journal de combat les enregistre, avec le commit Git.
+Pendant le tournoi, rien ne change pour les modèles : même prompt, même température, même nombre d'essais, mêmes règles. Le code peut être modifié, mais pas le jeu. Chaque journal de combat note ces conditions et le commit Git.
 
 ## 11. Calendrier
 

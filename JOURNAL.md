@@ -37,7 +37,7 @@ Ce projet est mené par Ben en collaboration avec une IA (Claude Code). Une entr
 - **Qui** : Ben a voulu un tableau comme en coupe du monde, des éliminatoires par éditeur et un règlement de compétition. L'IA a proposé la répartition des places, rédigé le règlement et signalé que les quotas de Cohere ne permettraient pas de tout jouer en un mois.
 - **Décision** : des éliminatoires par éditeur, comme des qualifications par continent, puis une phase finale à 16. Les 7 éditeurs à un seul modèle sont qualifiés d'office.
 - **Raison** : sans cela, un tiers du tableau serait du même éditeur.
-- **Fait** : [règlement](arena/REGLEMENT.md) et [liste des candidats](arena/participants.json).
+- **Fait** : [règlement](arena/RULES.md) et [liste des candidats](arena/participants.json).
 
 ### 4. Abandon du jeu de plateau pour la boxe
 
@@ -82,17 +82,17 @@ Ce projet est mené par Ben en collaboration avec une IA (Claude Code). Une entr
 - **Erreur de l'IA** : les notes attribuaient à deux combats des mesures de tokens venues d'un seul. Repérée par le premier test, corrigée.
 - **Limite** : la reprise ne revérifie plus les étapes déjà faites. Une erreur dans l'une d'elles passerait inaperçue.
 - **À savoir** : le journal JSONL du premier combat de l'étape 6 a été effacé avant le second. Il n'en reste que le récit ci-dessus.
-- **Prochaine tâche** : le script d'éliminatoires, selon le [règlement](arena/REGLEMENT.md).
+- **Prochaine tâche** : le script d'éliminatoires, selon le [règlement](arena/RULES.md).
 
 ## 15/11/2026
 
 ### 9. Script d'éliminatoires
 
 - **Qui** : Ben a validé le plan, puis chaque fichier avant copie dans le dépôt. L'IA a conçu et écrit le script, les tests et le brouillon.
-- **Fait** : `arena/tournoi.js` (état `arena/tournoi.json`, reprise, forfaits, report de 24 h, `--seed`, `--limite`, `--resultats`) et `arena/tournoi-logic.js` (barrages, tirages par graine, décision du match). `fight.js` annonce maintenant quel modèle ne répond pas.
+- **Fait** : `arena/tournament.js` (état `arena/tournament.json`, reprise, forfaits, report de 24 h, `--seed`, `--limit`, `--results`) et `arena/tournament-logic.js` (barrages, tirages par graine, décision du match). `fight.js` annonce maintenant quel modèle ne répond pas.
 - **Résultat** : 14 matchs prévus (Cohere 6, Google 4, NVIDIA 3, Liquid 1). 39 tests passent, dont 14 nouveaux.
 - **Choix de l'IA que le règlement ne tranche pas** : paires du tour principal tirées au sort ; points et santé du départage comptés sur les 2 premiers combats ; combat annulé sans modèle identifiable rejoué sans limite.
-- **Limite** : `tournoi.js` n'a jamais été lancé en réel, seule la logique est testée.
+- **Limite** : `tournament.js` n'a jamais été lancé en réel, seule la logique est testée.
 - **Prochaine tâche** : retester les 3 candidats en panne et les 7 modèles OpenRouter.
 
 ### 10. Requalification et attribution des places
@@ -113,8 +113,8 @@ Ce projet est mené par Ben en collaboration avec une IA (Claude Code). Une entr
 
 ### 12. Documentation des matchs
 
-- **Qui** : Ben a décidé que chaque match soit documenté dans un fichier dédié, avec la consigne en tête et un renvoi depuis le README, et fixé l'ordre Cohere, Google, NVIDIA. L'IA a vérifié ce que `tournoi.js` enregistrait, proposé et écrit les modifications.
-- **Fait** : `arena/RESULTS.md` ; mesures, incidents et copie des journaux dans `tournoi.js` ; boucle réécrite pour finir un match avant le suivant. Test à froid du skill par un sous-agent : tâche et règle retrouvées.
+- **Qui** : Ben a décidé que chaque match soit documenté dans un fichier dédié, avec la consigne en tête et un renvoi depuis le README, et fixé l'ordre Cohere, Google, NVIDIA. L'IA a vérifié ce que `tournament.js` enregistrait, proposé et écrit les modifications.
+- **Fait** : `arena/RESULTS.md` ; mesures, incidents et copie des journaux dans `tournament.js` ; boucle réécrite pour finir un match avant le suivant. Test à froid du skill par un sous-agent : tâche et règle retrouvées.
 - **Erreurs de l'IA** : consigne d'abord écrite dans `JOURNAL.md` (retirée) ; code montré dans le scratchpad, que Ben ne peut pas lire.
-- **Limite** : `tournoi.js` n'a pas de test automatisé, les modifications ne sont pas validées en réel.
-- **Prochaine tâche** : premier combat réel avec `--limite 1`.
+- **Limite** : `tournament.js` n'a pas de test automatisé, les modifications ne sont pas validées en réel.
+- **Prochaine tâche** : premier combat réel avec `--limit 1`.

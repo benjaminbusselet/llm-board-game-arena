@@ -1,5 +1,5 @@
-// Équilibrage des règles : tous les bots s'affrontent, sans aucun appel à un LLM.
-// Usage : npm run arena:simulate [-- combats_par_duel]
+// Balancing the rules: all bots fight each other, without any LLM call.
+// Usage: npm run arena:simulate [-- fights_per_duel]
 import { createFight, playRound } from './boxing.js';
 import { BOTS } from './bots.js';
 import { createRng } from './rng.js';

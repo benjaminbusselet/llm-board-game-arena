@@ -14,53 +14,53 @@ function playAll(sequencesByRound) {
     return state;
 }
 
-describe('séquences', () => {
-    it('accepte 4 actions connues', () => {
+describe('sequences', () => {
+    it('accepts 4 known actions', () => {
         expect(isValidSequence(['jab', 'garde', 'esquive', 'uppercut'])).toBe(true);
     });
 
-    it('refuse une séquence trop courte, une action inconnue ou autre chose qu’un tableau', () => {
+    it('refuses a sequence that is too short, an unknown action or anything but an array', () => {
         expect(isValidSequence(['jab', 'jab', 'jab'])).toBe(false);
-        expect(isValidSequence(['jab', 'jab', 'jab', 'coup de pied'])).toBe(false);
+        expect(isValidSequence(['jab', 'jab', 'jab', 'kick'])).toBe(false);
         expect(isValidSequence('jab')).toBe(false);
     });
 
-    it('refuse de jouer un round avec une séquence invalide', () => {
+    it('refuses to play a round with an invalid sequence', () => {
         expect(() => playRound(createFight(), [four('jab'), ['jab']])).toThrow();
     });
 });
 
-describe('résolution des échanges', () => {
+describe('resolving exchanges', () => {
     const firstExchange = (a, b) => playRound(createFight(), [[a, 'garde', 'garde', 'garde'], [b, 'garde', 'garde', 'garde']]).rounds[0].exchanges[0];
 
-    it('la garde absorbe le jab et renvoie un contre', () => {
+    it('the guard absorbs the jab and returns a counter', () => {
         expect(firstExchange('jab', 'garde').damage).toEqual([RULES.guardCounter.jab, 0]);
     });
 
-    it('l’uppercut traverse la garde', () => {
+    it('the uppercut goes through the guard', () => {
         expect(firstExchange('uppercut', 'garde').damage).toEqual([0, RULES.damage.uppercut]);
     });
 
-    it('l’esquive fait rater l’uppercut et place un contre', () => {
+    it('the dodge makes the uppercut miss and lands a counter', () => {
         expect(firstExchange('uppercut', 'esquive').damage).toEqual([RULES.dodgeCounter.uppercut, 0]);
     });
 
-    it('le jab touche malgré l’esquive', () => {
+    it('the jab lands despite the dodge', () => {
         expect(firstExchange('jab', 'esquive').damage).toEqual([0, RULES.damage.jab]);
     });
 
-    it('le jab, plus rapide, réduit l’uppercut', () => {
+    it('the faster jab weakens the uppercut', () => {
         expect(firstExchange('jab', 'uppercut').damage).toEqual([Math.round(RULES.damage.uppercut * RULES.slower[2]), RULES.damage.jab]);
     });
 
-    it('un boxeur qui récupère encaisse davantage et regagne de l’endurance', () => {
+    it('a resting boxer takes more damage and gets stamina back', () => {
         const exchange = firstExchange('crochet', 'recuperation');
         expect(exchange.damage).toEqual([0, Math.round(RULES.damage.crochet * RULES.vulnerable)]);
         expect(exchange.stamina[1]).toBe(RULES.stamina);
     });
 
-    it('un coup lancé sans endurance perd sa force', () => {
-        // 5 uppercuts vident l'endurance, le 6e part affaibli.
+    it('a punch thrown without stamina loses its strength', () => {
+        // 5 uppercuts drain the stamina, the 6th one is weakened.
         let state = playRound(createFight(), [four('uppercut'), four('garde')]);
         state = playRound(state, [four('uppercut'), four('garde')]);
         const weak = state.rounds[1].exchanges.at(-1);
@@ -68,40 +68,40 @@ describe('résolution des échanges', () => {
     });
 });
 
-describe('fin du combat', () => {
-    it('s’arrête par KO dès que la santé tombe à zéro', () => {
+describe('end of the fight', () => {
+    it('stops by KO as soon as health drops to zero', () => {
         const state = playAll(Array(RULES.rounds).fill([four('uppercut'), four('recuperation')]));
         expect(state).toMatchObject({ over: true, winner: 0, method: 'KO' });
         expect(state.boxers[1].health).toBe(0);
         expect(state.rounds.length).toBeLessThan(RULES.rounds);
     });
 
-    it('va aux points après le dernier round', () => {
+    it('goes to points after the last round', () => {
         const state = playAll(Array(RULES.rounds).fill([['jab', 'garde', 'garde', 'garde'], four('esquive')]));
         expect(state).toMatchObject({ over: true, winner: 0, method: 'points' });
         expect(totals(state)).toEqual([10 * RULES.rounds, 9 * RULES.rounds]);
     });
 
-    it('déclare un nul quand personne ne touche', () => {
+    it('declares a draw when nobody lands a punch', () => {
         const state = playAll(Array(RULES.rounds).fill([four('garde'), four('garde')]));
         expect(state).toMatchObject({ over: true, winner: null, method: 'nul' });
     });
 
-    it('refuse de jouer après la fin', () => {
+    it('refuses to play after the end', () => {
         const state = playAll(Array(RULES.rounds).fill([four('garde'), four('garde')]));
         expect(() => playRound(state, [four('jab'), four('jab')])).toThrow();
     });
 });
 
-describe('équité', () => {
-    it('ne modifie pas l’état reçu', () => {
+describe('fairness', () => {
+    it('does not modify the state received', () => {
         const state = createFight();
         const copy = structuredClone(state);
         playRound(state, [four('uppercut'), four('jab')]);
         expect(state).toEqual(copy);
     });
 
-    it('donne le résultat inverse quand on échange les deux boxeurs', () => {
+    it('gives the opposite result when the two boxers are swapped', () => {
         const rng = createRng(2026);
         for (let fight = 0; fight < 200; fight++) {
             const rounds = Array.from({ length: RULES.rounds }, () => [randomSequence(rng), randomSequence(rng)]);

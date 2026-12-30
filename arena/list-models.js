@@ -1,5 +1,5 @@
-// Liste les modèles disponibles chez un fournisseur (les catalogues gratuits changent souvent).
-// Usage : npm run arena:models -- groq [filtre]
+// Lists the models available at a provider (free catalogs change often).
+// Usage: npm run arena:models -- groq [filter]
 import { getProvider } from './providers.js';
 
 const [name, filter = ''] = process.argv.slice(2);

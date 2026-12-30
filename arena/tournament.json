@@ -1,0 +1,198 @@
+{
+  "seed": 2204209271,
+  "createdAt": "2026-11-15T16:53:37.258Z",
+  "zones": [
+    {
+      "publisher": "Cohere",
+      "places": 4,
+      "candidates": [
+        "cohere:c4ai-aya-expanse-32b",
+        "cohere:command-a-03-2025",
+        "cohere:command-a-plus-05-2026",
+        "cohere:command-a-reasoning-08-2025",
+        "cohere:command-r-08-2024",
+        "cohere:command-r-plus-08-2024",
+        "cohere:command-r7b-12-2024",
+        "cohere:tiny-aya-global",
+        "openrouter:cohere/north-mini-code:free"
+      ],
+      "playoffsDrawn": true,
+      "byes": [
+        "openrouter:cohere/north-mini-code:free",
+        "cohere:command-r-08-2024",
+        "cohere:c4ai-aya-expanse-32b",
+        "cohere:command-a-plus-05-2026",
+        "cohere:tiny-aya-global",
+        "cohere:command-a-03-2025",
+        "cohere:command-r7b-12-2024"
+      ]
+    },
+    {
+      "publisher": "Google",
+      "places": 3,
+      "candidates": [
+        "google:gemini-3-flash-preview",
+        "google:gemini-3.1-flash-lite-preview",
+        "google:gemini-3.5-flash-lite",
+        "google:gemini-3.6-flash",
+        "google:gemini-4-hydrogen",
+        "google:gemma-4-26b-a4b-it",
+        "google:gemma-4-31b-it"
+      ],
+      "playoffsDrawn": true,
+      "byes": [
+        "google:gemini-4-hydrogen",
+        "google:gemini-3-flash-preview",
+        "google:gemma-4-26b-a4b-it",
+        "google:gemma-4-31b-it",
+        "google:gemini-3.1-flash-lite-preview"
+      ]
+    },
+    {
+      "publisher": "NVIDIA",
+      "places": 2,
+      "candidates": [
+        "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia:nvidia/nemotron-3.5-bolt-e4b",
+        "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "playoffsDrawn": true,
+      "byes": [
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia:nvidia/nemotron-3.5-bolt-e4b"
+      ],
+      "mainDrawn": true
+    }
+  ],
+  "matches": [
+    {
+      "id": "Cohere/barrage/cohere:command-r-plus-08-2024~cohere:command-a-reasoning-08-2025",
+      "zone": "Cohere",
+      "round": "playoff",
+      "a": "cohere:command-r-plus-08-2024",
+      "b": "cohere:command-a-reasoning-08-2025",
+      "fights": [],
+      "cancelled": {},
+      "postponedUntil": "2026-12-02T20:55:39.126Z",
+      "winner": null,
+      "reason": null,
+      "incidents": [
+        {
+          "date": "2026-12-01T20:55:39.124Z",
+          "type": "not-started",
+          "model": "cohere:command-r-plus-08-2024",
+          "detail": "429 sur command-r-plus-08-2024, nouvel essai dans 20 s\n429 sur command-a-reasoning-08-2025, nouvel essai dans 20 s\nCombat non lancé, un modèle ne répond pas : cohere:command-r-plus-08-2024 : HTTP 429 : {\"error\":{\"message\":\"You are using a Trial key, which is limited to 1000 API calls / month. You ca"
+        }
+      ],
+      "postponed": true
+    },
+    {
+      "id": "Google/barrage/google:gemini-3.5-flash-lite~google:gemini-3.6-flash",
+      "zone": "Google",
+      "round": "playoff",
+      "a": "google:gemini-3.5-flash-lite",
+      "b": "google:gemini-3.6-flash",
+      "fights": [],
+      "cancelled": {},
+      "postponedUntil": "2026-12-02T20:55:46.175Z",
+      "winner": null,
+      "reason": null,
+      "incidents": [
+        {
+          "date": "2026-12-01T20:55:46.175Z",
+          "type": "not-started",
+          "model": "google:gemini-3.6-flash",
+          "detail": "503 sur gemini-3.6-flash, nouvel essai dans 5 s\nCombat non lancé, un modèle ne répond pas : google:gemini-3.6-flash : HTTP 503 : [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\"\n"
+        }
+      ],
+      "postponed": true
+    },
+    {
+      "id": "NVIDIA/barrage/nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning~nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "zone": "NVIDIA",
+      "round": "playoff",
+      "a": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "b": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "fights": [],
+      "cancelled": {
+        "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 2
+      },
+      "postponedUntil": null,
+      "winner": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "forfait de nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning (deux combats annulés)",
+      "incidents": [
+        {
+          "date": "2026-12-01T21:01:08.849Z",
+          "type": "cancelled",
+          "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "detail": "The operation was aborted due to timeout sur nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "date": "2026-12-01T21:08:13.790Z",
+          "type": "cancelled",
+          "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "detail": "The operation was aborted due to timeout sur nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3-nano-omni-30b-a3b"
+        }
+      ]
+    },
+    {
+      "id": "NVIDIA/principal/nvidia:nvidia/nemotron-3.5-bolt-e4b~nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+      "zone": "NVIDIA",
+      "round": "main",
+      "a": "nvidia:nvidia/nemotron-3.5-bolt-e4b",
+      "b": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+      "fights": [],
+      "cancelled": {},
+      "incidents": [
+        {
+          "date": "2026-12-01T21:10:18.972Z",
+          "type": "not-started",
+          "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+          "detail": "The operation was aborted due to timeout sur nvidia/nemotron-3-ultra-550b-a55b, nouvel essai dans 5 s\nCombat non lancé, un modèle ne répond pas : nvidia:nvidia/nemotron-3-ultra-550b-a55b : The operation was aborted due to timeout\n"
+        }
+      ],
+      "postponedUntil": "2026-12-02T21:10:18.972Z",
+      "winner": null,
+      "reason": null,
+      "postponed": true
+    },
+    {
+      "id": "NVIDIA/principal/nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b~nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "zone": "NVIDIA",
+      "round": "main",
+      "a": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "b": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "fights": [],
+      "cancelled": {
+        "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b": 2,
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": 1
+      },
+      "incidents": [
+        {
+          "date": "2026-12-01T21:23:12.546Z",
+          "type": "cancelled",
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "detail": "The operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 15 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-super-vl-120b-a12b, no"
+        },
+        {
+          "date": "2026-12-01T21:32:00.147Z",
+          "type": "cancelled",
+          "model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "detail": "The operation was aborted due to timeout sur nvidia/nemotron-3.5-super-vl-120b-a12b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-super-vl-120b-a12b, no"
+        },
+        {
+          "date": "2026-12-01T21:40:01.601Z",
+          "type": "cancelled",
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "detail": "The operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouvel essai dans 5 s\nThe operation was aborted due to timeout sur nvidia/nemotron-3.5-lightning-30b-a3b, nouv"
+        }
+      ],
+      "postponedUntil": null,
+      "winner": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "reason": "forfait de nvidia:nvidia/nemotron-3.5-lightning-30b-a3b (deux combats annulés)"
+    }
+  ]
+}

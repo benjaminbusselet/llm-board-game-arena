@@ -1,10 +1,10 @@
 {
-  "testeLe": "2026-11-15",
+  "testedOn": "2026-11-15",
   "zones": [
     {
-      "editeur": "Cohere",
+      "publisher": "Cohere",
       "places": 4,
-      "modeles": [
+      "models": [
         "cohere:c4ai-aya-expanse-32b",
         "cohere:command-a-03-2025",
         "cohere:command-a-plus-05-2026",
@@ -17,9 +17,9 @@
       ]
     },
     {
-      "editeur": "Google",
+      "publisher": "Google",
       "places": 3,
-      "modeles": [
+      "models": [
         "google:gemini-3-flash-preview",
         "google:gemini-3.1-flash-lite-preview",
         "google:gemini-3.5-flash-lite",
@@ -30,9 +30,9 @@
       ]
     },
     {
-      "editeur": "NVIDIA",
+      "publisher": "NVIDIA",
       "places": 2,
-      "modeles": [
+      "models": [
         "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
         "nvidia:nvidia/nemotron-3.5-bolt-e4b",
@@ -41,15 +41,53 @@
       ]
     },
     {
-      "editeur": "Liquid",
+      "publisher": "Liquid",
       "places": 1,
-      "modeles": ["openrouter:liquid/lfm-3-1.7b:free"]
+      "models": [
+        "openrouter:liquid/lfm-3-1.7b:free"
+      ]
     },
-    { "editeur": "OpenAI", "places": 1, "modeles": ["groq:openai/gpt-oss-120b"] },
-    { "editeur": "Alibaba (Qwen)", "places": 1, "modeles": ["groq:qwen/qwen3.8-27b"] },
-    { "editeur": "Poolside", "places": 1, "modeles": ["nvidia:poolside/laguna-xs-2.1"] },
-    { "editeur": "Baidu", "places": 1, "modeles": ["openrouter:baidu/ernie-5.5-flash-preview:free"] },
-    { "editeur": "Particle AI", "places": 1, "modeles": ["openrouter:particle-ai/particle-1:free"] },
-    { "editeur": "Recursive", "places": 1, "modeles": ["openrouter:recursive/flint-v1.0:free"] }
+    {
+      "publisher": "OpenAI",
+      "places": 1,
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "publisher": "Alibaba (Qwen)",
+      "places": 1,
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "publisher": "Poolside",
+      "places": 1,
+      "models": [
+        "nvidia:poolside/laguna-xs-2.1"
+      ]
+    },
+    {
+      "publisher": "Baidu",
+      "places": 1,
+      "models": [
+        "openrouter:baidu/ernie-5.5-flash-preview:free"
+      ]
+    },
+    {
+      "publisher": "Particle AI",
+      "places": 1,
+      "models": [
+        "openrouter:particle-ai/particle-1:free"
+      ]
+    },
+    {
+      "publisher": "Recursive",
+      "places": 1,
+      "models": [
+        "openrouter:recursive/flint-v1.0:free"
+      ]
+    }
   ]
 }

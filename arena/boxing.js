@@ -1,25 +1,25 @@
-// Moteur du combat de boxe : fonctions pures, sans hasard, sans appel réseau.
-// Toutes les valeurs chiffrées sont dans RULES : c'est la seule source, le prompt et le règlement s'en servent.
+// Boxing engine: pure functions, no randomness, no network call.
+// All the numbers are in RULES: it is the only source, used by the prompt and the rulebook.
 
 export const ACTIONS = ['jab', 'crochet', 'uppercut', 'garde', 'esquive', 'recuperation'];
 
 export const RULES = {
     rounds: 6,
-    exchanges: 4, // Actions par round.
+    exchanges: 4, // Actions per round.
     health: 110,
     stamina: 100,
     damage: { jab: 5, crochet: 11, uppercut: 18 },
-    speed: { jab: 3, crochet: 2, uppercut: 1 }, // Coup contre coup : le plus rapide réduit le plus lent.
-    slower: [1, 0.75, 0.25], // Part des dégâts gardée par un coup en retard de 0, 1 ou 2 crans de vitesse.
+    speed: { jab: 3, crochet: 2, uppercut: 1 }, // Punch against punch: the faster one weakens the slower one.
+    slower: [1, 0.75, 0.25], // Share of the damage kept by a punch that is 0, 1 or 2 speed steps behind.
     cost: { jab: 8, crochet: 14, uppercut: 20, garde: 4, esquive: 8, recuperation: 0 },
-    recovery: 20, // Endurance rendue par une récupération.
-    roundRecovery: 8, // Endurance rendue à chacun entre deux rounds.
-    tired: 0.25, // Part des dégâts d'un coup lancé sans l'endurance nécessaire.
-    vulnerable: 1.5, // Dégâts multipliés contre un boxeur qui récupère.
-    guard: { jab: 0, crochet: 0.5, uppercut: 1 }, // Part des dégâts qui traverse la garde.
-    guardCounter: { jab: 4 }, // Dégâts renvoyés par la garde à l'attaquant.
-    dodge: { jab: 1, crochet: 0, uppercut: 0 }, // Part des dégâts qui touche malgré l'esquive.
-    dodgeCounter: { crochet: 4, uppercut: 8 }, // Dégâts du contre après une esquive réussie.
+    recovery: 20, // Stamina given back by a rest.
+    roundRecovery: 8, // Stamina given back to each boxer between two rounds.
+    tired: 0.25, // Share of the damage of a punch thrown without the required stamina.
+    vulnerable: 1.5, // Damage multiplier against a resting boxer.
+    guard: { jab: 0, crochet: 0.5, uppercut: 1 }, // Share of the damage that goes through the guard.
+    guardCounter: { jab: 4 }, // Damage returned to the attacker by the guard.
+    dodge: { jab: 1, crochet: 0, uppercut: 0 }, // Share of the damage that lands despite the dodge.
+    dodgeCounter: { crochet: 4, uppercut: 8 }, // Damage of the counter after a successful dodge.
 };
 
 export function createFight() {
@@ -31,7 +31,7 @@ export function isValidSequence(sequence) {
     return Array.isArray(sequence) && sequence.length === RULES.exchanges && sequence.every(a => ACTIONS.includes(a));
 }
 
-// Dégâts infligés par un coup, et dégâts du contre subi en retour, selon l'action adverse.
+// Damage dealt by a punch, and damage of the counter taken in return, depending on the opposing action.
 function strike(attack, defense, power) {
     if (!(attack in RULES.damage)) return { dealt: 0, countered: 0 };
     const base = RULES.damage[attack] * power;
@@ -42,7 +42,7 @@ function strike(attack, defense, power) {
     return { dealt: base * RULES.slower[gap], countered: 0 };
 }
 
-// Résout un échange : les deux actions sont jouées en même temps.
+// Resolves an exchange: both actions are played at the same time.
 function resolveExchange(boxers, actions) {
     const power = boxers.map((b, i) => (b.stamina >= RULES.cost[actions[i]] ? 1 : RULES.tired));
     const strikes = [strike(actions[0], actions[1], power[0]), strike(actions[1], actions[0], power[1])];
@@ -55,7 +55,7 @@ function resolveExchange(boxers, actions) {
     return { boxers: next, damage };
 }
 
-// Joue un round complet à partir des deux séquences. Renvoie un nouvel état, l'ancien n'est pas modifié.
+// Plays a full round from the two sequences. Returns a new state, the old one is not modified.
 export function playRound(state, sequences) {
     if (state.over) throw new Error('Le combat est terminé');
     if (!sequences.every(isValidSequence)) throw new Error('Séquence invalide');
@@ -74,7 +74,7 @@ export function playRound(state, sequences) {
         knockout = boxers.some(b => b.health === 0);
     }
 
-    // Les juges : celui qui a subi le moins de dégâts dans le round marque 10, l'autre 9.
+    // The judges: the boxer who took less damage in the round scores 10, the other 9.
     const scores = taken[0] === taken[1] ? [10, 10] : taken[0] < taken[1] ? [10, 9] : [9, 10];
     const rounds = [...state.rounds, { number: state.rounds.length + 1, sequences, exchanges, scores }];
     const next = { boxers, rounds, over: false, winner: null, method: null };
@@ -91,7 +91,7 @@ export function playRound(state, sequences) {
     return next;
 }
 
-// Total des points des juges pour chaque boxeur.
+// Total of the judges' points for each boxer.
 export function totals(state) {
     return [0, 1].map(i => state.rounds.reduce((sum, round) => sum + round.scores[i], 0));
 }

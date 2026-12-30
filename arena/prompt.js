@@ -1,5 +1,5 @@
-// Traduction des règles et de l'état du combat en texte pour le LLM.
-// Toutes les valeurs viennent de RULES : le prompt ne peut pas contredire le moteur.
+// Turns the rules and the state of the fight into text for the LLM. This text is part of the game: it stays in French.
+// All values come from RULES: the prompt cannot contradict the engine.
 import { createHash } from 'node:crypto';
 import { ACTIONS, RULES, totals } from './boxing.js';
 
@@ -31,10 +31,10 @@ Réponds uniquement par un objet JSON de cette forme, sans texte autour :
 {"actions":["action 1","action 2","action 3","action 4"]}
 Le tableau contient exactement ${R.exchanges} actions parmi : ${ACTIONS.join(', ')}.`;
 
-// Empreinte du prompt système : change dès que les consignes ou les valeurs changent.
+// Fingerprint of the system prompt: changes as soon as the instructions or the values change.
 export const PROMPT_VERSION = createHash('sha256').update(SYSTEM_PROMPT).digest('hex').slice(0, 8);
 
-// État du combat vu par le boxeur numéro `me` (0 ou 1).
+// State of the fight as seen by boxer number `me` (0 or 1).
 export function buildUserPrompt(state, me) {
     const mine = state.boxers[me];
     const theirs = state.boxers[1 - me];
@@ -57,7 +57,7 @@ export function buildUserPrompt(state, me) {
     ].join('\n');
 }
 
-// Extrait la séquence du dernier objet JSON de la réponse (les modèles à raisonnement écrivent souvent avant).
+// Extracts the sequence from the last JSON object of the answer (reasoning models often write before it).
 export function parseSequence(text) {
     const candidates = (text ?? '').match(/\{[^{}]*\}/g) ?? [];
     for (const candidate of candidates.reverse()) {
@@ -65,7 +65,7 @@ export function parseSequence(text) {
             const { actions } = JSON.parse(candidate);
             if (Array.isArray(actions)) return actions;
         } catch {
-            // On essaie le candidat précédent.
+            // Try the previous candidate.
         }
     }
     return null;

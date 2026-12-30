@@ -1,4 +1,4 @@
-// Générateur pseudo-aléatoire déterministe (mulberry32) : une même graine redonne les mêmes tirages au sort.
+// Deterministic pseudo-random generator (mulberry32): the same seed gives the same draws.
 export function createRng(seed) {
     let a = seed >>> 0;
     return function next() {

@@ -1,5 +1,5 @@
-// Fournisseurs compatibles avec l'API Chat Completions d'OpenAI.
-// URL vérifiées dans la doc officielle le 25/10/2026, sauf mention contraire.
+// Providers compatible with OpenAI's Chat Completions API.
+// URLs checked in the official docs on 2026-10-25, unless stated otherwise.
 export const PROVIDERS = {
     groq: {
         baseUrl: 'https://api.groq.com/openai/v1',
@@ -22,7 +22,7 @@ export const PROVIDERS = {
         baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
         envKey: 'GEMINI_API_KEY',
     },
-    // URL testées le 29/10/2026 (appel réussi).
+    // URLs tested on 2026-10-29 (successful call).
     cohere: {
         baseUrl: 'https://api.cohere.com/compatibility/v1',
         envKey: 'COHERE_API_KEY',

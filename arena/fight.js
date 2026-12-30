@@ -1,6 +1,6 @@
-// Un combat complet entre deux boxeurs, avec un journal JSONL.
-// Usage : npm run arena:fight -- --p1 groq:<modèle> --p2 cohere:<modèle>
-// Un boxeur programmé s'écrit bot:<nom> (voir bots.js), par exemple bot:hasard.
+// A full fight between two boxers, with a JSONL log.
+// Usage: npm run arena:fight -- --p1 groq:<model> --p2 cohere:<model>
+// A programmed boxer is written bot:<name> (see bots.js), for example bot:random.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,9 +14,9 @@ import { createRng } from './rng.js';
 const { values } = parseArgs({ options: { p1: { type: 'string' }, p2: { type: 'string' }, quiet: { type: 'boolean', default: false } } });
 if (!values.p1 || !values.p2) throw new Error('Usage : npm run arena:fight -- --p1 <boxeur> --p2 <boxeur>');
 
-const FAULT_SEQUENCE = Array(RULES.exchanges).fill('garde'); // Round joué en garde après trois réponses invalides.
+const FAULT_SEQUENCE = Array(RULES.exchanges).fill('garde'); // Round played in guard after three invalid answers.
 
-// Un boxeur rend { sequence, attempts, latencyMs, usage, fault, errors, access } pour un round.
+// A boxer returns { sequence, attempts, latencyMs, usage, fault, errors, access } for a round.
 function createBoxer(spec, index) {
     if (spec.startsWith('bot:')) {
         const bot = BOTS[spec.slice(4)];
@@ -42,10 +42,10 @@ function createBoxer(spec, index) {
             ];
             const usage = { prompt_tokens: 0, completion_tokens: 0 };
             const errors = [];
-            const access = { waits: [], waitMs: 0, limits: {} }; // Contraintes du fournisseur rencontrées pendant ce round.
+            const access = { waits: [], waitMs: 0, limits: {} }; // Provider constraints met during this round.
             let latencyMs = 0;
             for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-                const reply = await client.ask(messages); // Une panne du fournisseur lève une erreur : le combat est annulé.
+                const reply = await client.ask(messages); // A provider outage throws an error: the fight is cancelled.
                 latencyMs += reply.latencyMs;
                 access.waits.push(...reply.waits);
                 access.waitMs += reply.waitMs;
@@ -65,11 +65,11 @@ function createBoxer(spec, index) {
     };
 }
 
-// Commit du code qui a joué le combat, suffixé si des fichiers suivis sont modifiés.
+// Commit of the code that played the fight, with a suffix if tracked files are modified.
 function gitCommit() {
     try {
         const git = args => execFileSync('git', args, { encoding: 'utf8' }).trim();
-        return git(['rev-parse', '--short', 'HEAD']) + (git(['status', '--porcelain', '--untracked-files=no']) ? '+modifs' : '');
+        return git(['rev-parse', '--short', 'HEAD']) + (git(['status', '--porcelain', '--untracked-files=no']) ? '+changes' : '');
     } catch {
         return null;
     }
@@ -77,7 +77,7 @@ function gitCommit() {
 
 const boxers = [createBoxer(values.p1, 0), createBoxer(values.p2, 1)];
 
-// Test de disponibilité : en cas d'échec, aucun combat n'est créé.
+// Availability test: on failure, no fight is created.
 try {
     await Promise.all(boxers.map(b => b.check().catch(error => { throw new Error(`${b.id} : ${error.message}`); })));
 } catch (error) {
@@ -101,7 +101,7 @@ log({
 
 let state = createFight();
 while (!state.over) {
-    // Les deux boxeurs choisissent en même temps, sans voir le choix de l'autre.
+    // Both boxers choose at the same time, without seeing the other's choice.
     const choices = await Promise.allSettled(boxers.map(b => b.choose(state)));
     const failed = choices.findIndex(c => c.status === 'rejected');
     if (failed !== -1) {
