@@ -71,7 +71,7 @@ Le détail de chaque étape est dans `JOURNAL.md` du dépôt du niveau 1.
 | Dépôt publié sur GitHub, avec journal de bord et section « Méthode » | Fait |
 | Script d'éliminatoires (`arena/`), selon le règlement : graine de tournoi publiée, tirage des barrages, match en 2 combats, départage, forfaits, reprise après panne, résultats par zone | Fait (logique testée ; création du tournoi lancée en réel, aucun combat joué) |
 | Retester avec le prompt de boxe les 3 candidats tombés sur une panne et les 7 modèles OpenRouter | Fait le 15/11 (`nemotron-3-ultra` toujours en panne, gardé : forfait selon règlement §9 s'il ne répond pas) |
-| Graine 2204209271 tirée, 3 barrages tirés (`arena/tournament.json`) | Fait, publiée le 15/11 (commit `4127933`) |
+| Graine 2204209271 tirée, 3 barrages tirés (`arena/tournament.json`) | Fait, publiée le 15/11 (commit `41b4d8d`) |
 | Documentation des matchs : `arena/RESULTS.md` avec consigne et gabarit ; `tournament.js` enregistre tokens, temps, attentes, incidents et copie les journaux dans `arena/tournament-logs/` ; un match se joue en entier avant le suivant | Fait, jamais lancé en réel |
 | Premier combat réel avec `--limit 1` (Cohere, premier barrage) pour valider `tournament.js`, puis première entrée de `arena/RESULTS.md` | À faire, prochaine tâche |
 | Jouer les éliminatoires par éditeur (12 matchs), dans l'ordre Cohere, Google, NVIDIA ; chaque match se joue en entier avant le suivant | À faire |
